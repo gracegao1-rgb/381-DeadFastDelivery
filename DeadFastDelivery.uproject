@@ -13,7 +13,9 @@
 				"AIModule",
 				"UMG",
 				"Slate",
-				"SlateCore"
+				"SlateCore",
+				"InputCore",
+				"NavigationSystem"
 			]
 		}
 	],
