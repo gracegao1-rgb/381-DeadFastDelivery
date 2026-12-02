@@ -2,6 +2,7 @@
 
 #include "DeadFastDeliveryGameMode.h"
 
+#include "DeadFastDeliveryPlayerController.h"
 #include "DeliveryItem.h"
 #include "InteractableLock.h"
 #include "MyHUD.h"
@@ -125,6 +126,7 @@ void ADeadFastDeliveryGameMode::ReportMaxCost(float Cost)
 	if (MaxScore < MinPassingScore && bGameStarted)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green,FString::Printf(TEXT("Level Fail: Too many broken deliverables")));
+		TriggerGameOver();
 	}
 }
 
@@ -135,4 +137,19 @@ void ADeadFastDeliveryGameMode::ReportCost(float Cost)
 	bGameStarted = true;
 	GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green,FString::Printf(TEXT("Max Score: %d"), FMath::RoundToInt(MaxScore)));
 	GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green,FString::Printf(TEXT("Current Score: %d"), FMath::RoundToInt(TotalScore)));
+}
+
+void ADeadFastDeliveryGameMode::TriggerGameOver()
+{
+	// Prevent firing multiple times once the condition fails
+	if (bIsGameOver)
+	{
+		return;
+	}
+	bIsGameOver = true;
+
+	if (ADeadFastDeliveryPlayerController* PC = Cast<ADeadFastDeliveryPlayerController>(UGameplayStatics::GetPlayerController(this, 0)))
+	{
+		PC->ShowGameOverScreen();
+	}
 }

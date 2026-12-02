@@ -25,7 +25,6 @@ public:
 	ADeadFastDeliveryPlayerController();
 
 protected:
-
 	/** Input Mapping Contexts */
 	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")
 	TArray<UInputMappingContext*> DefaultMappingContexts;
@@ -58,4 +57,16 @@ protected:
 
 	/** Returns true if the player should use UMG touch controls */
 	bool ShouldUseTouchControls() const;
+	
+	// Assign WBP_GameOver in the Editor Details panel
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UUserWidget> GameOverWidgetClass;
+
+	// Holds the active widget instance so it isn't garbage collected
+	UPROPERTY()
+	TObjectPtr<UUserWidget> GameOverWidget;
+	
+public:
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void ShowGameOverScreen();
 };

@@ -72,3 +72,26 @@ bool ADeadFastDeliveryPlayerController::ShouldUseTouchControls() const
 	// are we on a mobile platform? Should we force touch?
 	return SVirtualJoystick::ShouldDisplayTouchInterface() || bForceTouchControls;
 }
+
+void ADeadFastDeliveryPlayerController::ShowGameOverScreen()
+{
+	if (!GameOverWidgetClass || GameOverWidget)
+	{
+		return;
+	}
+
+	GameOverWidget = CreateWidget<UUserWidget>(this, GameOverWidgetClass);
+	
+	if (GameOverWidget)
+	{
+		GameOverWidget->AddToViewport(10);
+		
+		FInputModeUIOnly InputMode;
+		InputMode.SetWidgetToFocus(GameOverWidget->TakeWidget());
+		InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+		SetInputMode(InputMode);
+		
+		SetShowMouseCursor(true);
+		SetPause(true);
+	}
+}

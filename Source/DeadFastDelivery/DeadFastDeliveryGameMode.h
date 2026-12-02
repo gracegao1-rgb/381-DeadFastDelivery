@@ -29,6 +29,9 @@ public:
 	
 	void IncrementNumberOfDestroyedItems();
 	
+	UFUNCTION(BlueprintCallable, Category = "Game Rules")
+	void TriggerGameOver();
+	
 protected:
 	virtual void BeginPlay() override;
 	
@@ -51,6 +54,8 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = "Rules")
 	int32 KeysCollected = 0;
 	
+	bool bIsGameOver = false;
+	
 public:
 	/** A key was picked up. The key itself does not know what that means. */
 	UFUNCTION(BlueprintCallable, Category = "Rules")
@@ -72,7 +77,7 @@ public:
 	
 	float TotalScore = 0; // currently owned score
 	
-	float MinPassingScore = 200;
+	float MinPassingScore = 1000;
 	
 	void ReportMaxCost(float Cost);
 
