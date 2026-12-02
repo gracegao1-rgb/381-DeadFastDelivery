@@ -17,6 +17,8 @@ class DEADFASTDELIVERY_API ANPCController : public AAIController
 protected:
 	virtual void OnMoveCompleted(FAIRequestID RequestID, const FPathFollowingResult& Result) override;
 	
+	FTimerHandle MoveTimerHandle;
+	
 	float MovementRadius = 2000;
 	
 	bool bRandomlyWander = true;

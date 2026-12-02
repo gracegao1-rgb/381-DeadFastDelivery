@@ -28,6 +28,8 @@ void ADeadFastDeliveryGameMode::InitGame(const FString& MapName, const FString& 
 
 void ADeadFastDeliveryGameMode::BeginPlay()
 {
+	Super::BeginPlay();
+	
 	// Start timer
 	GetWorldTimerManager().SetTimer(LevelTimer, this, &ADeadFastDeliveryGameMode::UpdateCountdown, 1.0f, true);
 	
@@ -40,27 +42,41 @@ void ADeadFastDeliveryGameMode::BeginPlay()
 	TArray<AActor*> FoundLocations;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ANPCLocation::StaticClass(), FoundLocations);
 	// Find number of location classes
-	for (AActor* Actor : FoundActors)
+	NumberOfLocationsClasses = 0;
+	for (AActor* Actor : FoundLocations)
 	{
-		if (ANPCLocation* Location = Cast<ANPCLocation>(Actor))
+		if (const ANPCLocation* Location = Cast<ANPCLocation>(Actor))
 		{
-			int LocationClassIndex = Location->LocationClass; // zero-based indexing
-			if (LocationClassIndex + 1 > NumberOfLocationsClasses)
-			{
-				NumberOfLocationsClasses = LocationClassIndex + 1;
-			}
+			NumberOfLocationsClasses = FMath::Max(NumberOfLocationsClasses, Location->LocationClass + 1);
 		}
 	}
 	NPCLocationsClasses.SetNum(NumberOfLocationsClasses);
+	for (int32 i = 0; i < NumberOfLocationsClasses; ++i)
+	{
+		NPCLocationsClasses[i] = new TArray<ANPCLocation*>();
+	}
+	
 	// Add Locations to each class array
-	for (AActor* Actor : FoundActors)
+	for (AActor* Actor : FoundLocations)
 	{
 		if (ANPCLocation* Location = Cast<ANPCLocation>(Actor))
 		{
-			int LocationClassIndex = Location->LocationClass; // zero-based indexing
+			int LocationClassIndex =  Location->LocationClass; // zero-based indexing
 			NPCLocationsClasses[LocationClassIndex]->Add(Location);
 		}
 	}
+}
+
+// Free up memory
+void ADeadFastDeliveryGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	for (TArray<ANPCLocation*>* Group : NPCLocationsClasses)
+	{
+		delete Group;
+	}
+	NPCLocationsClasses.Empty();
+
+	Super::EndPlay(EndPlayReason);
 }
 
 void ADeadFastDeliveryGameMode::UpdateCountdown()

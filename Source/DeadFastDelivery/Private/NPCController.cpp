@@ -36,15 +36,22 @@ void ANPCController::MoveToRandomLocation(int const LocationClass)
 {
 	if (ADeadFastDeliveryGameMode* GM = Cast<ADeadFastDeliveryGameMode>(UGameplayStatics::GetGameMode(this)))
 	{
+		if (!GM->NPCLocationsClasses.IsValidIndex(LocationClass))
+		{
+			CurrentLocationClass = 0;
+			return;
+		}
+
 		TArray<ANPCLocation*>* Locations = GM->NPCLocationsClasses[LocationClass];
 		if (Locations && Locations->Num() > 0)
 		{
-			int LocationIndex = FMath::RandHelper(Locations->Num());
-			ANPCLocation* Location = (*Locations)[LocationIndex];
-			
-			MoveToActor(Location, 100.f);
+			ANPCLocation* Location = (*Locations)[FMath::RandHelper(Locations->Num())];
+			if (Location)
+			{
+				MoveToActor(Location, 100.f);
+			}
 		}
-		
+
 		// Increment LocationClass
 		CurrentLocationClass++;
 		if (CurrentLocationClass >= GM->NumberOfLocationsClasses)
@@ -58,7 +65,8 @@ void ANPCController::OnMoveCompleted(FAIRequestID RequestID, const FPathFollowin
 {
 	Super::OnMoveCompleted(RequestID, Result);
 	
-	MoveNPC();
+	// 1 second delay
+	GetWorldTimerManager().SetTimer(MoveTimerHandle, this, &ANPCController::MoveNPC, 1.0f, false);
 }
 
 void ANPCController::SetMovementRadius(float const NewMovementRadius)
