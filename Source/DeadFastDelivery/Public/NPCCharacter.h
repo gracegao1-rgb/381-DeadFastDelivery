@@ -28,5 +28,11 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning")
 	float MovementRadius = 2000;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning")
+	bool bRandomlyWander = true;
 
+	// the first location class the NPC walks to
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning")
+	int StartingLocationClass = 0;
 };

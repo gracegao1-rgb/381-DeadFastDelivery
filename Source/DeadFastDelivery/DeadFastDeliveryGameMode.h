@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "NPCLocation.h"
 #include "GameFramework/GameModeBase.h"
 #include "DeadFastDeliveryGameMode.generated.h"
 
@@ -32,8 +33,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game Rules")
 	void TriggerGameOver();
 	
+	TArray<TArray<ANPCLocation*>*> NPCLocationsClasses;
+	
+	int NumberOfLocationsClasses = 0;
+	
 protected:
 	virtual void BeginPlay() override;
+	
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	
 	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 	
