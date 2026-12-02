@@ -21,7 +21,9 @@ void ANPCCharacter::BeginPlay()
 	if (ANPCController* NPC = Cast<ANPCController>(this->GetController()))
 	{
 		NPC->SetMovementRadius(MovementRadius);
-		NPC->MoveToRandomLocation(MovementRadius);
+		NPC->SetDoesRandomlyWander(bRandomlyWander);
+		NPC->SetLocationClass(StartingLocationClass);
+		NPC->MoveNPC();
 	}
 }
 

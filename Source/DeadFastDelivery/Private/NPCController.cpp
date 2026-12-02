@@ -2,9 +2,22 @@
 
 
 #include "NPCController.h"
-#include "NavigationSystem.h"
 
-void ANPCController::MoveToRandomLocation(float const Radius)
+#include "DeadFastDeliveryGameMode.h"
+#include "NavigationSystem.h"
+#include "Kismet/GameplayStatics.h"
+
+
+void ANPCController::MoveNPC()
+{
+	if (bRandomlyWander)
+		MoveToRandomPosition(MovementRadius);
+	else
+		MoveToRandomLocation(CurrentLocationClass);
+}
+
+// Moves to a random valid position within a radius
+void ANPCController::MoveToRandomPosition(float const Radius)
 {
 	APawn* ControlledPawn = GetPawn();
 	if (!ControlledPawn) return;
@@ -19,14 +32,46 @@ void ANPCController::MoveToRandomLocation(float const Radius)
 	}
 }
 
+void ANPCController::MoveToRandomLocation(int const LocationClass)
+{
+	if (ADeadFastDeliveryGameMode* GM = Cast<ADeadFastDeliveryGameMode>(UGameplayStatics::GetGameMode(this)))
+	{
+		TArray<ANPCLocation*>* Locations = GM->NPCLocationsClasses[LocationClass];
+		if (Locations && Locations->Num() > 0)
+		{
+			int LocationIndex = FMath::RandHelper(Locations->Num());
+			ANPCLocation* Location = (*Locations)[LocationIndex];
+			
+			MoveToActor(Location, 100.f);
+		}
+		
+		// Increment LocationClass
+		CurrentLocationClass++;
+		if (CurrentLocationClass >= GM->NumberOfLocationsClasses)
+		{
+			CurrentLocationClass = 0;
+		}
+	}
+}
+
 void ANPCController::OnMoveCompleted(FAIRequestID RequestID, const FPathFollowingResult& Result)
 {
 	Super::OnMoveCompleted(RequestID, Result);
 	
-	MoveToRandomLocation(MovementRadius);
+	MoveNPC();
 }
 
-void ANPCController::SetMovementRadius(float NewMovementRadius)
+void ANPCController::SetMovementRadius(float const NewMovementRadius)
 {
 	MovementRadius = NewMovementRadius;
+}
+
+void ANPCController::SetDoesRandomlyWander(bool const DoesRandomlyWander)
+{
+	bRandomlyWander = DoesRandomlyWander;
+}
+
+void ANPCController::SetLocationClass(int const NewLocationClass)
+{
+	CurrentLocationClass = NewLocationClass;
 }

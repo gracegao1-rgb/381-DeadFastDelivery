@@ -19,9 +19,23 @@ protected:
 	
 	float MovementRadius = 2000;
 	
+	bool bRandomlyWander = true;
+	
+	int CurrentLocationClass = 0;
+	
+	UFUNCTION(BlueprintCallable, Category = "AI")
+	void MoveToRandomPosition(float const Radius);
+	
+	UFUNCTION(BlueprintCallable, Category = "AI")
+	void MoveToRandomLocation(int const LocationClass);
+
 public:
 	UFUNCTION(BlueprintCallable, Category = "AI")
-	void MoveToRandomLocation(float const Radius);
+	void MoveNPC();
 	
-	void SetMovementRadius(float NewMovementRadius);
+	void SetMovementRadius(float const NewMovementRadius);
+	
+	void SetDoesRandomlyWander(bool const DoesRandomlyWander);
+	
+	void SetLocationClass(int const NewLocationClass);
 };

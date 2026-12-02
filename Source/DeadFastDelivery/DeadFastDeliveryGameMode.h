@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "NPCLocation.h"
 #include "GameFramework/GameModeBase.h"
 #include "DeadFastDeliveryGameMode.generated.h"
 
@@ -28,6 +29,10 @@ public:
 	void UpdateNumberOfDeliveredItems();
 	
 	void IncrementNumberOfDestroyedItems();
+	
+	TArray<TArray<ANPCLocation*>*> NPCLocationsClasses;
+	
+	int NumberOfLocationsClasses = 0;
 	
 protected:
 	virtual void BeginPlay() override;

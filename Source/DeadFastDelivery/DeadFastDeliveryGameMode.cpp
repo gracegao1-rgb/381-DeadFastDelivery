@@ -6,6 +6,7 @@
 #include "InteractableLock.h"
 #include "MyHUD.h"
 #include "MyWorldSettings.h"
+#include "NPCLocation.h"
 #include "Kismet/GameplayStatics.h"
 
 ADeadFastDeliveryGameMode::ADeadFastDeliveryGameMode()
@@ -34,6 +35,32 @@ void ADeadFastDeliveryGameMode::BeginPlay()
 	TArray<AActor*> FoundActors;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ADeliveryItem::StaticClass(), FoundActors);
 	TotalNumberOfItems = FoundActors.Num();
+	
+	// Get all locations NPCs can walk to
+	TArray<AActor*> FoundLocations;
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ANPCLocation::StaticClass(), FoundLocations);
+	// Find number of location classes
+	for (AActor* Actor : FoundActors)
+	{
+		if (ANPCLocation* Location = Cast<ANPCLocation>(Actor))
+		{
+			int LocationClassIndex = Location->LocationClass; // zero-based indexing
+			if (LocationClassIndex + 1 > NumberOfLocationsClasses)
+			{
+				NumberOfLocationsClasses = LocationClassIndex + 1;
+			}
+		}
+	}
+	NPCLocationsClasses.SetNum(NumberOfLocationsClasses);
+	// Add Locations to each class array
+	for (AActor* Actor : FoundActors)
+	{
+		if (ANPCLocation* Location = Cast<ANPCLocation>(Actor))
+		{
+			int LocationClassIndex = Location->LocationClass; // zero-based indexing
+			NPCLocationsClasses[LocationClassIndex]->Add(Location);
+		}
+	}
 }
 
 void ADeadFastDeliveryGameMode::UpdateCountdown()
