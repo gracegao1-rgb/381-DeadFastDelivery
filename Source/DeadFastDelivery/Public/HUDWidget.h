@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "NotificationWidget.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/ProgressBar.h"
 #include "Components/TextBlock.h"
@@ -21,6 +22,8 @@ public:
 	void SetDestroyedItems(int32 DestroyedItems) const;
 	void SetLeftGripBar(float LeftHandGrip) const;
 	void SetRightGripBar(float LeftHandGrip) const;
+	void SetNotificationText(const FText& PrimaryText, const FText& SecondaryText) const;
+	void SetNotificationOpacity(float Opacity) const;
 	
 protected:
 	UPROPERTY(meta = (BindWidget)) UTextBlock* TimeText;
@@ -28,5 +31,6 @@ protected:
 	UPROPERTY(meta = (BindWidget)) UTextBlock* DestroyedText;
 	UPROPERTY(meta = (BindWidget)) UProgressBar* LeftGripBar;
 	UPROPERTY(meta = (BindWidget)) UProgressBar* RightGripBar;
+	UPROPERTY(meta = (BindWidget)) UNotificationWidget* NotificationWidget;
 	
 };
