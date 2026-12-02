@@ -39,6 +39,7 @@ void ANPCController::MoveToRandomLocation(int const LocationClass)
 		if (!GM->NPCLocationsClasses.IsValidIndex(LocationClass))
 		{
 			CurrentLocationClass = 0;
+			
 			return;
 		}
 
@@ -48,7 +49,14 @@ void ANPCController::MoveToRandomLocation(int const LocationClass)
 			ANPCLocation* Location = (*Locations)[FMath::RandHelper(Locations->Num())];
 			if (Location)
 			{
-				MoveToActor(Location, 100.f);
+				MoveToActor(Location);
+			}
+		}
+		else
+		{
+			if (GEngine)
+			{
+				GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("No Valid move location"));
 			}
 		}
 
