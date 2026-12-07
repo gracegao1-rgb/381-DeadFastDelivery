@@ -20,4 +20,10 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tuning")
 	TSubclassOf<UModalWidget> LevelInstructionsModal; // Showed at the start of the level
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tuning")
+	float MinPassingScore = 1000.f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tuning")
+	float PerfectScore = 1500.f;
 };

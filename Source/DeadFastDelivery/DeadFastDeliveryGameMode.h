@@ -63,6 +63,8 @@ protected:
 	
 	bool bIsGameOver = false;
 	
+	float PerfectScore = 1500;
+
 public:
 	/** A key was picked up. The key itself does not know what that means. */
 	UFUNCTION(BlueprintCallable, Category = "Rules")
@@ -79,6 +81,9 @@ public:
 	
 	UFUNCTION(BlueprintPure, Category = "Rules")
 	float GetMaxScore() const { return MaxScore; }
+	
+	UFUNCTION(BlueprintCallable, Category = "Rules")
+	float GetPerfectScore() const { return PerfectScore; }
 	
 	UFUNCTION(BlueprintCallable, Category = "UI")
 	void CreateNotification(FText PrimaryText, FText SecondaryText, float Duration);

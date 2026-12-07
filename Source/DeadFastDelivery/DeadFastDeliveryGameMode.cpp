@@ -24,6 +24,8 @@ void ADeadFastDeliveryGameMode::InitGame(const FString& MapName, const FString& 
 	if (const AMyWorldSettings* WS = Cast<AMyWorldSettings>(GetWorldSettings()))
 	{
 		LevelSeconds = WS->LevelSeconds;
+		MinPassingScore = WS->MinPassingScore;
+		PerfectScore = WS->PerfectScore;
 	}
 }
 
