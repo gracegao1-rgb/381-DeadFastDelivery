@@ -196,3 +196,11 @@ void ADeadFastDeliveryGameMode::TriggerGameOver()
 		PC->ShowGameOverScreen();
 	}
 }
+
+void ADeadFastDeliveryGameMode::CreateNotification(FText PrimaryText, FText SecondaryText, float Duration)
+{
+	NotificationPrimaryText = PrimaryText;
+	NotificationSecondaryText = SecondaryText;
+	NotificationDuration = Duration;
+	NotificationStartTime = GetWorld()->GetTimeSeconds();
+}

@@ -85,6 +85,21 @@ void AMyHUD::Tick(float DeltaSeconds)
 		HUDWidget->SetTimeRemaining(Gm->GetTimeRemaining());
 		HUDWidget->SetDeliveredItems(Gm->GetNumberOfDeliveredItems(), Gm->GetTotalNumberOfItems());
 		HUDWidget->SetDestroyedItems(Gm->GetNumberOfDestroyedItems());
+		
+		// Notification
+		float const TimeElapsed = GetWorld()->GetTimeSeconds() - Gm->NotificationStartTime;
+		float Opacity = 0;
+		if (TimeElapsed < Gm->NotificationDuration)
+		{
+			Opacity = 1;
+		}
+		else if (TimeElapsed > Gm->NotificationDuration && TimeElapsed < Gm->NotificationDisappearingTime + Gm->NotificationDuration)
+		{
+			Opacity = 1 - (TimeElapsed - Gm->NotificationDuration) / (Gm->NotificationDisappearingTime);
+		}
+		
+		HUDWidget->SetNotificationText(Gm->NotificationPrimaryText, Gm->NotificationSecondaryText);
+		HUDWidget->SetNotificationOpacity(Opacity);
 	}
 	
 	if (APlayerController* PC = GetOwningPlayerController())

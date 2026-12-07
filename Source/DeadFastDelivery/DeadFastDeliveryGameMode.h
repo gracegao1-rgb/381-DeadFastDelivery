@@ -80,6 +80,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Rules")
 	float GetMaxScore() const { return MaxScore; }
 	
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void CreateNotification(FText PrimaryText, FText SecondaryText, float Duration);
+	
 	float MaxScore = 0; // maximum possible score -- changes as objects break
 	
 	float TotalScore = 0; // currently owned score
@@ -91,6 +94,17 @@ public:
 	void ReportCost(float Cost);
 	
 	bool bGameStarted = false;
+	
+	// notification details
+	FText NotificationPrimaryText = FText::FromString("");
+	
+	FText NotificationSecondaryText = FText::FromString("");
+	
+	float NotificationDuration = 0.0f;
+	
+	float NotificationStartTime = 0.0f;
+	
+	float NotificationDisappearingTime = 1.0f; // time it takes to fully fade away after the duration
 };
 
 

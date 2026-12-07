@@ -161,6 +161,7 @@ void ADeliveryItem::HandleDestroy()
 	if (ADeadFastDeliveryGameMode* GameMode = Cast<ADeadFastDeliveryGameMode>(UGameplayStatics::GetGameMode(this)))
 	{
 		GameMode->IncrementNumberOfDestroyedItems();
+		GameMode->CreateNotification(FText::FromString("Object Destroyed!"), FText::FromString("Don't Break Anymore"), 3);
 	}
 	
 	Mesh->SetVisibility(false);
