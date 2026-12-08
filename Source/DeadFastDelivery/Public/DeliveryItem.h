@@ -17,7 +17,15 @@ public:
 	// Sets default values for this actor's properties
 	ADeliveryItem();
 	
+	// what happens when this object enters the delivery zone
+	void HandleStartZoneOverlap(int Zone);
+	
+	// what happens when this object leaves the delivery zone
+	void HandleEndZoneOverlap();
+	
 	bool bIsDelivered = false;
+	
+	bool bIsInWrongZone = false;
 	
 	bool bIsBeingGrabbed = false;
 	
@@ -33,6 +41,9 @@ protected:
 	// Called when item breaks
 	void HandleDestroy();
 	
+	// Updates the material based on the item's current state
+	void UpdateOverlayMaterial() const;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> Mesh;
 	
@@ -41,6 +52,9 @@ protected:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Materials")
 	class UMaterialInterface* RedGlowMaterial;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Materials")
+	class UMaterialInterface* DurabilityMaterial;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UNiagaraComponent> ExplosionEffect;
@@ -65,10 +79,6 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Tuning")
 	int32 CostPerHealth = 10; // current value is Health * CostPerHealth
 
-public:	
-	// what happens when this object enters the delivery zone
-	void HandleStartZoneOverlap(int Zone);
-	
-	// what happens when this object leaves the delivery zone
-	void HandleEndZoneOverlap();
+private:
+	float StartingHealth = Health;
 };
