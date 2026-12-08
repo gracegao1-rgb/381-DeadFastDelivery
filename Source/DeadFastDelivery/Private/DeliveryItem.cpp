@@ -29,6 +29,11 @@ ADeliveryItem::ADeliveryItem()
 	{
 		RedGlowMaterial = MaterialAsset2.Object;
 	}
+	ConstructorHelpers::FObjectFinder<UMaterialInterface> MaterialAsset3(TEXT("/Game/Materials/Durability/M_DynamicDurability.M_DynamicDurability"));
+	if (MaterialAsset3.Succeeded())
+	{
+		DurabilityMaterialBase = MaterialAsset3.Object;
+	}
 	
 	// Get effect
 	ExplosionEffect = CreateDefaultSubobject<UNiagaraComponent>("ExplosionEffect");
@@ -50,6 +55,8 @@ void ADeliveryItem::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	StartingHealth = Health;
+	
 	// Setup physics
 	if (Mesh)
 	{
@@ -66,6 +73,12 @@ void ADeliveryItem::BeginPlay()
 	{
 		Gm->ReportMaxCost(Health*CostPerHealth);
 	}
+	
+	// Init Dynamic Durability material
+	if (DurabilityMaterialBase)
+	{
+		DurabilityMaterial = UMaterialInstanceDynamic::Create(DurabilityMaterialBase, this);
+	}
 }
 
 void ADeliveryItem::HandleStartZoneOverlap(int Zone)
@@ -73,10 +86,7 @@ void ADeliveryItem::HandleStartZoneOverlap(int Zone)
 	if (Zone == ZoneIdentifier)
 	{
 		bIsDelivered = true;
-		if (Mesh && GreenGlowMaterial)
-		{
-			Mesh->SetOverlayMaterial(GreenGlowMaterial);
-		}
+		UpdateOverlayMaterial();
 		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green,TEXT("Object delivered!"));
 		
 		if (ADeadFastDeliveryGameMode* Gm = GetWorld()->GetAuthGameMode<ADeadFastDeliveryGameMode>())
@@ -87,10 +97,8 @@ void ADeliveryItem::HandleStartZoneOverlap(int Zone)
 	}
 	else
 	{
-		if (Mesh && RedGlowMaterial)
-		{
-			Mesh->SetOverlayMaterial(RedGlowMaterial);
-		}
+		bIsInWrongZone = true;
+		UpdateOverlayMaterial();
 		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Red,TEXT("Object delivered to wrong zone!"));
 	}
 }
@@ -106,10 +114,9 @@ void ADeliveryItem::HandleEndZoneOverlap()
 		}
 	}
 	bIsDelivered = false;
-	if (Mesh)
-	{
-		Mesh->SetOverlayMaterial(nullptr);
-	}
+	bIsInWrongZone = false;
+	
+	UpdateOverlayMaterial();
 }
 
 
@@ -134,6 +141,7 @@ void ADeliveryItem::HandleHit(UPrimitiveComponent* HitComp, AActor* OtherActor, 
 	{
 		const float HealthLost = FMath::Min(FMath::Min(DamageCeiling, ImpactForce), Health);
 		Health -= HealthLost;
+		UpdateOverlayMaterial();
 
 		const float CostLost = HealthLost * CostPerHealth;
 		if (ADeadFastDeliveryGameMode* Gm = GetWorld()->GetAuthGameMode<ADeadFastDeliveryGameMode>())
@@ -161,6 +169,7 @@ void ADeliveryItem::HandleDestroy()
 	if (ADeadFastDeliveryGameMode* GameMode = Cast<ADeadFastDeliveryGameMode>(UGameplayStatics::GetGameMode(this)))
 	{
 		GameMode->IncrementNumberOfDestroyedItems();
+		GameMode->CreateNotification(FText::FromString("Object Destroyed!"), FText::FromString("Don't Break Anymore"), 3);
 	}
 	
 	Mesh->SetVisibility(false);
@@ -178,3 +187,37 @@ void ADeliveryItem::HandleDestroy()
 	SetLifeSpan(3.0f);
 }
 
+void ADeliveryItem::UpdateOverlayMaterial() const
+{
+	if (bIsDelivered)
+	{
+		if (Mesh && GreenGlowMaterial)
+		{
+			Mesh->SetOverlayMaterial(GreenGlowMaterial);
+		}
+	}
+	else if (bIsInWrongZone)
+	{
+		if (Mesh && RedGlowMaterial)
+		{
+			Mesh->SetOverlayMaterial(RedGlowMaterial);
+		}
+	}
+	else if (Health < StartingHealth)
+	{
+		if (Mesh && DurabilityMaterial)
+		{
+			int Stages = 9;
+			int DamageIndex = FMath::RoundToInt(Stages - Stages * (Health/StartingHealth));
+			DurabilityMaterial->SetScalarParameterValue(FName("DamageIndex"), DamageIndex);
+			Mesh->SetOverlayMaterial(DurabilityMaterial);
+		}
+	}
+	else
+	{
+		if (Mesh)
+		{
+			Mesh->SetOverlayMaterial(nullptr);
+		}
+	}
+}

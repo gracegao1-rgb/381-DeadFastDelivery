@@ -24,6 +24,7 @@ public:
 	void SetRightGripBar(float LeftHandGrip) const;
 	void SetNotificationText(const FText& PrimaryText, const FText& SecondaryText) const;
 	void SetNotificationOpacity(float Opacity) const;
+	void SetScoreStarsFill(float ScoreStarFill1, float ScoreStarFill2, float ScoreStarFill3) const;
 	
 protected:
 	UPROPERTY(meta = (BindWidget)) UTextBlock* TimeText;
@@ -31,6 +32,9 @@ protected:
 	UPROPERTY(meta = (BindWidget)) UTextBlock* DestroyedText;
 	UPROPERTY(meta = (BindWidget)) UProgressBar* LeftGripBar;
 	UPROPERTY(meta = (BindWidget)) UProgressBar* RightGripBar;
+	UPROPERTY(meta = (BindWidget)) UProgressBar* ScoreStar1;
+	UPROPERTY(meta = (BindWidget)) UProgressBar* ScoreStar2;
+	UPROPERTY(meta = (BindWidget)) UProgressBar* ScoreStar3;
 	UPROPERTY(meta = (BindWidget)) UNotificationWidget* NotificationWidget;
 	
 };

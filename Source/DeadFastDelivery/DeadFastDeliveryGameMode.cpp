@@ -24,6 +24,8 @@ void ADeadFastDeliveryGameMode::InitGame(const FString& MapName, const FString& 
 	if (const AMyWorldSettings* WS = Cast<AMyWorldSettings>(GetWorldSettings()))
 	{
 		LevelSeconds = WS->LevelSeconds;
+		MinPassingScore = WS->MinPassingScore;
+		PerfectScore = WS->PerfectScore;
 	}
 }
 
@@ -196,4 +198,12 @@ void ADeadFastDeliveryGameMode::TriggerGameOver()
 	{
 		PC->ShowGameOverScreen();
 	}
+}
+
+void ADeadFastDeliveryGameMode::CreateNotification(FText PrimaryText, FText SecondaryText, float Duration)
+{
+	NotificationPrimaryText = PrimaryText;
+	NotificationSecondaryText = SecondaryText;
+	NotificationDuration = Duration;
+	NotificationStartTime = GetWorld()->GetTimeSeconds();
 }

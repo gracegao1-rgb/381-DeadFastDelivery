@@ -44,3 +44,10 @@ void UHUDWidget::SetNotificationText(const FText& PrimaryText, const FText& Seco
 {
 	NotificationWidget->SetNotificationText(PrimaryText, SecondaryText);
 }
+
+void UHUDWidget::SetScoreStarsFill(float ScoreStarFill1, float ScoreStarFill2, float ScoreStarFill3) const
+{
+	ScoreStar1->SetPercent(ScoreStarFill1);
+	ScoreStar2->SetPercent(ScoreStarFill2);
+	ScoreStar3->SetPercent(ScoreStarFill3);
+}
