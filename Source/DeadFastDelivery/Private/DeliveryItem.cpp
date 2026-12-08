@@ -32,7 +32,7 @@ ADeliveryItem::ADeliveryItem()
 	ConstructorHelpers::FObjectFinder<UMaterialInterface> MaterialAsset3(TEXT("/Game/Materials/Durability/M_DynamicDurability.M_DynamicDurability"));
 	if (MaterialAsset3.Succeeded())
 	{
-		DurabilityMaterial = MaterialAsset3.Object;
+		DurabilityMaterialBase = MaterialAsset3.Object;
 	}
 	
 	// Get effect
@@ -72,6 +72,12 @@ void ADeliveryItem::BeginPlay()
 	if (ADeadFastDeliveryGameMode* Gm = GetWorld()->GetAuthGameMode<ADeadFastDeliveryGameMode>())
 	{
 		Gm->ReportMaxCost(Health*CostPerHealth);
+	}
+	
+	// Init Dynamic Durability material
+	if (DurabilityMaterialBase)
+	{
+		DurabilityMaterial = UMaterialInstanceDynamic::Create(DurabilityMaterialBase, this);
 	}
 }
 
@@ -201,6 +207,9 @@ void ADeliveryItem::UpdateOverlayMaterial() const
 	{
 		if (Mesh && DurabilityMaterial)
 		{
+			int Stages = 9;
+			int DamageIndex = FMath::RoundToInt(Stages - Stages * (Health/StartingHealth));
+			DurabilityMaterial->SetScalarParameterValue(FName("DamageIndex"), DamageIndex);
 			Mesh->SetOverlayMaterial(DurabilityMaterial);
 		}
 	}

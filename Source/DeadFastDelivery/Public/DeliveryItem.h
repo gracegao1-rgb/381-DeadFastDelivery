@@ -54,7 +54,10 @@ protected:
 	class UMaterialInterface* RedGlowMaterial;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Materials")
-	class UMaterialInterface* DurabilityMaterial;
+	class UMaterialInterface* DurabilityMaterialBase;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Materials")
+	UMaterialInstanceDynamic* DurabilityMaterial;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UNiagaraComponent> ExplosionEffect;
