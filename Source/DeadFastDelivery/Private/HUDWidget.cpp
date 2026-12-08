@@ -34,3 +34,13 @@ void UHUDWidget::SetRightGripBar(float RightHandGrip) const
 {
 	RightGripBar->SetPercent(RightHandGrip);
 }
+
+void UHUDWidget::SetNotificationOpacity(float Opacity) const
+{
+	NotificationWidget->SetRenderOpacity(Opacity);
+}
+
+void UHUDWidget::SetNotificationText(const FText& PrimaryText, const FText& SecondaryText) const
+{
+	NotificationWidget->SetNotificationText(PrimaryText, SecondaryText);
+}

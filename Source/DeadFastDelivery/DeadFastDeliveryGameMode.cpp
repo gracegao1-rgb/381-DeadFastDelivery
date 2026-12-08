@@ -163,6 +163,7 @@ void ADeadFastDeliveryGameMode::ReportLockReached()
 void ADeadFastDeliveryGameMode::ReportMaxCost(float Cost)
 {
 	// called on level load -- all deliverables report cost to game mode
+	// also called whenever a deliverable takes damage
 	MaxScore += Cost;
 	
 	// game lost if score less than minimum passing
