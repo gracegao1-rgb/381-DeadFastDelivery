@@ -78,9 +78,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Tuning")
 	float DamageCeiling = 10.f;
 	
-	// scoring
+	int32 CostPerHealth = 0;
+	
 	UPROPERTY(EditAnywhere, Category = "Tuning")
-	int32 CostPerHealth = 10; // current value is Health * CostPerHealth
+	int32 TotalValue = 200;
 
 private:
 	float StartingHealth = Health;

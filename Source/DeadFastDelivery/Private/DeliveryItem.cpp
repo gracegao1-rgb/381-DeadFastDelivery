@@ -71,7 +71,9 @@ void ADeliveryItem::BeginPlay()
 	// report cost to game mode
 	if (ADeadFastDeliveryGameMode* Gm = GetWorld()->GetAuthGameMode<ADeadFastDeliveryGameMode>())
 	{
-		Gm->ReportMaxCost(Health*CostPerHealth);
+		// calculate cost per health
+		CostPerHealth = TotalValue / Health;
+		Gm->ReportMaxCost(TotalValue);
 	}
 	
 	// Init Dynamic Durability material
