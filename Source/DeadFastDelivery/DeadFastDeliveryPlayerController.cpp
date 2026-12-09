@@ -95,3 +95,26 @@ void ADeadFastDeliveryPlayerController::ShowGameOverScreen()
 		SetPause(true);
 	}
 }
+
+void ADeadFastDeliveryPlayerController::ShowGameWinScreen()
+{
+	if (!GameOverWidgetClass || GameOverWidget)
+	{
+		return;
+	}
+
+	GameWinWidget = CreateWidget<UUserWidget>(this, GameWinWidgetClass);
+	
+	if (GameWinWidget)
+	{
+		GameWinWidget->AddToViewport(10);
+		
+		FInputModeUIOnly InputMode;
+		InputMode.SetWidgetToFocus(GameWinWidget->TakeWidget());
+		InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+		SetInputMode(InputMode);
+		
+		SetShowMouseCursor(true);
+		SetPause(true);
+	}
+}

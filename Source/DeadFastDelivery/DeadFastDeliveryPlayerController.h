@@ -66,7 +66,18 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UUserWidget> GameOverWidget;
 	
+	// Assign WBP_GameWin in the Editor Details panel
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UUserWidget> GameWinWidgetClass;
+
+	// Holds the active widget instance so it isn't garbage collected
+	UPROPERTY()
+	TObjectPtr<UUserWidget> GameWinWidget;
+	
 public:
 	UFUNCTION(BlueprintCallable, Category = "UI")
 	void ShowGameOverScreen();
+	
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void ShowGameWinScreen();
 };

@@ -33,6 +33,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game Rules")
 	void TriggerGameOver();
 	
+	UFUNCTION(BlueprintCallable, Category = "Game Rules")
+	void TriggerGameWin();
+	
 	TArray<TArray<ANPCLocation*>*> NPCLocationsClasses;
 	
 	int NumberOfLocationsClasses = 0;
@@ -62,6 +65,8 @@ protected:
 	int32 KeysCollected = 0;
 	
 	bool bIsGameOver = false;
+	
+	bool bIsGameWin = false;
 	
 	float PerfectScore = 1500;
 

@@ -143,6 +143,11 @@ void ADeadFastDeliveryGameMode::UpdateNumberOfDeliveredItems()
 		}
 	}
 	NumberOfDeliveredItems = Count;
+	
+	if (NumberOfDeliveredItems == (TotalNumberOfItems - NumberOfDestroyedItems))
+	{
+		TriggerGameWin();
+	}
 }
 
 void ADeadFastDeliveryGameMode::IncrementNumberOfDestroyedItems()
@@ -203,6 +208,21 @@ void ADeadFastDeliveryGameMode::TriggerGameOver()
 	if (ADeadFastDeliveryPlayerController* PC = Cast<ADeadFastDeliveryPlayerController>(UGameplayStatics::GetPlayerController(this, 0)))
 	{
 		PC->ShowGameOverScreen();
+	}
+}
+
+void ADeadFastDeliveryGameMode::TriggerGameWin()
+{
+	// Prevent firing multiple times once the condition fails
+	if (bIsGameWin)
+	{
+		return;
+	}
+	bIsGameWin = true;
+
+	if (ADeadFastDeliveryPlayerController* PC = Cast<ADeadFastDeliveryPlayerController>(UGameplayStatics::GetPlayerController(this, 0)))
+	{
+		PC->ShowGameWinScreen();
 	}
 }
 
