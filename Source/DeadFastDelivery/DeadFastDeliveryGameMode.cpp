@@ -68,6 +68,13 @@ void ADeadFastDeliveryGameMode::BeginPlay()
 			NPCLocationsClasses[LocationClassIndex]->Add(Location);
 		}
 	}
+	
+	// set game started to true after all actors have run their BeginPlay
+	GetWorldTimerManager().SetTimerForNextTick([this]()
+	{
+		bGameStarted = true;
+	});
+
 }
 
 // Free up memory
@@ -180,7 +187,6 @@ void ADeadFastDeliveryGameMode::ReportCost(float Cost)
 {
 	// add/subtract cost on entering/leaving delivery zone (+/- decided by caller)
 	TotalScore += Cost;
-	bGameStarted = true;
 	GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green,FString::Printf(TEXT("Max Score: %d"), FMath::RoundToInt(MaxScore)));
 	GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green,FString::Printf(TEXT("Current Score: %d"), FMath::RoundToInt(TotalScore)));
 }
