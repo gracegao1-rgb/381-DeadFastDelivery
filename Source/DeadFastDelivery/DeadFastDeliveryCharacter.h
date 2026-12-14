@@ -139,7 +139,7 @@ protected:
 	void ToggleHand();
 	
 	void Tick(float DeltaTime);
-	bool bShouldDriftDown = false;
+	bool bShouldDriftDown = true;
 	
 	void ToggleDrift();
 	
