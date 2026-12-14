@@ -85,4 +85,6 @@ protected:
 
 private:
 	float StartingHealth = Health;
+	
+	float LastHitTime = 0.f; // Time when they last took damage
 };

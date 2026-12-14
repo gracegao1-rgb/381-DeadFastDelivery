@@ -137,6 +137,11 @@ void ADeliveryItem::HandleHit(UPrimitiveComponent* HitComp, AActor* OtherActor, 
 	if (bIsDestroyed)
 		return;
 	
+	float CurrentTime = GetWorld()->GetTimeSeconds();
+	if (CurrentTime - LastHitTime < 0.5) // damage invulnerability for 0.5 seconds
+		return;
+	LastHitTime = CurrentTime;
+	
 	UClass* ActorClass = OtherActor->GetClass();
 	float ImpactForce = NormalImpulse.Size()/Mesh->GetMass()/100; // Newton Seconds
 	if (ImpactForce > DamageThreshold)
